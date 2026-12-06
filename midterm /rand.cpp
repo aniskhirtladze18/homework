@@ -5,9 +5,9 @@ int main(){
     srand((time(0)));    
     int num;
     int secretnumber = rand() % 10;
-    cout << secretnumber;45
+    cout << secretnumber;
 
-    cout << "Guess the numer: ";
+    cout << "Guess the numer: " ;
     cin >> num;
 
     if ( num == secretnumber){
