@@ -5,7 +5,7 @@ int main(){
     srand((time(0)));    
     int num;
     int secretnumber = rand() % 10;
-    cout << secretnumber;
+    cout << secretnumber;45
 
     cout << "Guess the numer: ";
     cin >> num;
