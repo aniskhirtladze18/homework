@@ -10,7 +10,6 @@ int main()
     
     if ( num == 0 ) {
         cout << " its 1 digit ";
-
     }
     
     long newnum = abs(num);
