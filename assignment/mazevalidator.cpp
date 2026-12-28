@@ -28,8 +28,8 @@ int main()
     int choice;
 
     cout << "Maze Path Validator" << endl;
-    rows = readNumber("Enter number of rows (2-20): ", 2, MAX_ROWS);
-    cols = readNumber("Enter number of columns (2-20): ", 2, MAX_COLS);
+    rows = readNumber("enter number of rows (2-20): ", 2, MAX_ROWS);
+    cols = readNumber("enter number of columns (2-20): ", 2, MAX_COLS);
     generateMaze(maze, rows, cols);
     printMaze(maze, rows, cols, curRow, curCol);
 
