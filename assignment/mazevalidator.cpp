@@ -9,12 +9,12 @@ using namespace std;
 const int MAX_ROWS = 20;
 const int MAX_COLS = 20;
 
-int readNumber(string message, int low, int high);
-void generateMaze(int maze[][MAX_COLS], int rows, int cols);
-void printMaze(const int maze[][MAX_COLS], int rows, int cols, int curRow, int curCol);
-bool checkMoves(string moves);
-void validatePath(const int maze[][MAX_COLS], int rows, int cols,
-                  int& curRow, int& curCol, vector<char>& history);
+int readNumber(string message, int low, int high );
+void generateMaze(int maze[][MAX_COLS] , int rows, int cols);
+void printMaze(const int maze[][MAX_COLS], int rows, int cols, int curRow, int curCol );
+bool checkMoves(string moves );
+void validatePath(const int maze[][MAX_COLS] , int rows, int cols,
+                  int& curRow , int& curCol, vector<char>& history );
 void showHistory(const vector<char> history);
 
 int main()
@@ -27,40 +27,40 @@ int main()
     vector<char> history;         
     int choice;
 
-    cout << "Maze Path Validator" << endl;
+    cout << "Maze Path Validator"  << endl;
     rows = readNumber("enter number of rows (2-20): ", 2, MAX_ROWS);
-    cols = readNumber("enter number of columns (2-20): ", 2, MAX_COLS);
+    cols = readNumber("enter number of columns (2-20): ", 2 , MAX_COLS);
     generateMaze(maze, rows, cols);
     printMaze(maze, rows, cols, curRow, curCol);
 
     do {
         cout << "\n--- MENU ---" << endl;
-        cout << "1. generate new maze" << endl;
+        cout << "1. generate new maze " << endl;
         cout << "2. change maze size" << endl;
-        cout << "3. input and validate path" << endl;
+        cout << "3. input and validate path "  << endl;
         cout << "4. show current position" << endl;
-        cout << "5. show path history" << endl;
+        cout << "5. show path history " << endl;
         cout << "6. quit" << endl;
-        choice = readNumber("ypur choice: ", 1, 6);
+        choice = readNumber("your choice: ", 1, 6);
 
         switch (choice) {
         case 1:
         case 2:
             if (choice == 2) {
-                rows = readNumber("enter number of rows (2-20): ", 2, MAX_ROWS);
-                cols = readNumber("enter number of columns (2-20): ", 2, MAX_COLS);
+                rows = readNumber("enter the number of rows (2-20): ", 2, MAX_ROWS);
+                cols = readNumber("enter the number of colums (2-20): ", 2, MAX_COLS);
             }
-            generateMaze(maze, rows, cols);
+            generateMaze(maze , rows, cols);
             curRow = 0;
             curCol = 0;
             history.clear();
-            printMaze(maze, rows, cols, curRow, curCol);
+            printMaze(maze , rows , cols , curRow , curCol);
             break;
         case 3:
             validatePath(maze, rows, cols, curRow, curCol, history);
             break;
         case 4:
-            cout << "Current position: row " << curRow + 1
+            cout << " current position: row " << curRow + 1
                  << ", column " << curCol + 1 << endl;
             printMaze(maze, rows, cols, curRow, curCol);
             break;
@@ -68,7 +68,7 @@ int main()
             showHistory(history);
             break;
         case 6:
-            cout << "Goodbye!" << endl;
+            cout << "BYE!" << endl;
             break;
         }
     } while (choice != 6);
@@ -85,9 +85,9 @@ int readNumber(string message, int low, int high)
         cin >> text;
 
         
-        valid = text.size() <= 2;
+        valid = text.size() <= 2 ;
         for (size_t i = 0; i < text.size(); i++)
-            if (text[i] < '0' || text[i] > '9')
+            if (text[i] < '0' || text[i] > '9' )
                 valid = false;
 
         if (valid) {
@@ -98,7 +98,7 @@ int readNumber(string message, int low, int high)
         }
 
         if (!valid)
-            cout << "invalid input, try again." << endl;
+            cout << "invalid input, try again. " << endl;
     } while (!valid);
 
     return number;
@@ -107,7 +107,7 @@ int readNumber(string message, int low, int high)
 void generateMaze(int maze[][MAX_COLS], int rows, int cols)
 {
     for (int i = 0; i < rows; i++)
-        for (int j = 0; j < cols; j++) {
+        for (int j = 0; j < cols; j++ ) {
             if (rand() % 100 < 35)
                 maze[i][j] = 1;
             else
@@ -116,7 +116,7 @@ void generateMaze(int maze[][MAX_COLS], int rows, int cols)
 
     int r = 0, c = 0;
     maze[r][c] = 0;
-    while (r < rows - 1 || c < cols - 1) {
+    while (r < rows - 1 || c < cols - 1 ) {
         if (r == rows - 1)
             c++;                   
         else if (c == cols - 1)
@@ -129,14 +129,14 @@ void generateMaze(int maze[][MAX_COLS], int rows, int cols)
     }
 }
 
-void printMaze(const int maze[][MAX_COLS], int rows, int cols, int curRow, int curCol)
+void printMaze(const int maze[][MAX_COLS], int rows , int cols, int curRow, int curCol)
 {
     cout << endl;
     for (int i = 0; i < rows; i++) {
-        for (int j = 0; j < cols; j++) {
+        for (int j = 0; j < cols; j++ ) {
             if (i == rows - 1 && j == cols - 1)
                 cout << "E ";
-            else if (i == curRow && j == curCol && (i != 0 || j != 0))
+            else if (i == curRow && j == curCol && (i != 0  || j != 0))
                 cout << "P ";
             else if (i == 0 && j == 0)
                 cout << "S ";
@@ -149,21 +149,21 @@ void printMaze(const int maze[][MAX_COLS], int rows, int cols, int curRow, int c
     }
 }
 
-bool checkMoves(string moves)
+bool checkMoves(string  moves)
 {
-    for (size_t i = 0; i < moves.size(); i++) {
+    for (size_t i = 0; i < moves.size(); i++ ) {
         char m = toupper(moves[i]);
-        if (m != 'W' && m != 'A' && m != 'S' && m != 'D')
+        if (m != 'W' && m != 'A' &&  m != 'S' && m != 'D' )
             return false;
     }
     return true;
 }
 
 void validatePath(const int maze[][MAX_COLS], int rows, int cols,
-                  int& curRow, int& curCol, vector<char>& history)
+                  int& curRow,  int& curCol, vector<char>& history )
 {
     if (curRow == rows - 1 && curCol == cols - 1) {
-        cout << "You already reached the end. Generate a new maze." << endl;
+        cout << "You already reached the end. Generate a new maze. " << endl;
         return;
     }
 
@@ -172,7 +172,7 @@ void validatePath(const int maze[][MAX_COLS], int rows, int cols,
     cin >> moves;
 
     if (!checkMoves(moves)) {
-        cout << "invalid input. Use only W, A, S and D." << endl;
+        cout << " invalid input. Use only W, A, S and D. " << endl;
         return;
     }
 
