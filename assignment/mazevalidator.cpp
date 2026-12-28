@@ -226,4 +226,4 @@ void showHistory(const vector<char> history)
     for (char m : history)
         cout << m << ' ';
     cout << "\number of moves: " << history.size() << endl;
-}
+} 
