@@ -1,4 +1,3 @@
-// Maze Path Validator
 #include <iostream>
 #include <string>
 #include <sstream>
@@ -105,10 +104,8 @@ int readNumber(string message, int low, int high)
     return number;
 }
 
-// 1 is a wall and 0 is a path
 void generateMaze(int maze[][MAX_COLS], int rows, int cols)
 {
-    // about 35% of the cells become walls
     for (int i = 0; i < rows; i++)
         for (int j = 0; j < cols; j++) {
             if (rand() % 100 < 35)
