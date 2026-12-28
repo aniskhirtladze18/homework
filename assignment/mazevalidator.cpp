@@ -1,4 +1,4 @@
-// Assignment #2: Maze Path Validator
+// Maze Path Validator
 #include <iostream>
 #include <string>
 #include <sstream>
@@ -7,7 +7,6 @@
 #include <ctime>
 using namespace std;
 
-// maximum size of the maze
 const int MAX_ROWS = 20;
 const int MAX_COLS = 20;
 
@@ -25,8 +24,8 @@ int main()
 
     int maze[MAX_ROWS][MAX_COLS];
     int rows, cols;
-    int curRow = 0, curCol = 0;   // the start point is the top left cell
-    vector<char> history;         // all valid moves
+    int curRow = 0, curCol = 0;   
+    vector<char> history;         
     int choice;
 
     cout << "Maze Path Validator" << endl;
@@ -48,7 +47,6 @@ int main()
         switch (choice) {
         case 1:
         case 2:
-            // only option 2 asks for the new size
             if (choice == 2) {
                 rows = readNumber("enter number of rows (2-20): ", 2, MAX_ROWS);
                 cols = readNumber("enter number of columns (2-20): ", 2, MAX_COLS);
@@ -77,7 +75,6 @@ int main()
     } while (choice != 6);
 }
 
-// asks until the user enters a whole number between low and high
 int readNumber(string message, int low, int high)
 {
     string text;
@@ -88,7 +85,7 @@ int readNumber(string message, int low, int high)
         cout << message;
         cin >> text;
 
-        // the text must contain only 1 or 2 digits
+        
         valid = text.size() <= 2;
         for (size_t i = 0; i < text.size(); i++)
             if (text[i] < '0' || text[i] > '9')
@@ -120,14 +117,13 @@ void generateMaze(int maze[][MAX_COLS], int rows, int cols)
                 maze[i][j] = 0;
         }
 
-    // open one random way from start to end, so the maze can be solved
     int r = 0, c = 0;
     maze[r][c] = 0;
     while (r < rows - 1 || c < cols - 1) {
         if (r == rows - 1)
-            c++;                    // bottom row: can only go right
+            c++;                   
         else if (c == cols - 1)
-            r++;                    // last column: can only go down
+            r++;                    
         else if (rand() % 2 == 0)
             r++;
         else
@@ -136,7 +132,6 @@ void generateMaze(int maze[][MAX_COLS], int rows, int cols)
     }
 }
 
-// # wall, . path, S start, E end, P current position
 void printMaze(const int maze[][MAX_COLS], int rows, int cols, int curRow, int curCol)
 {
     cout << endl;
@@ -157,7 +152,6 @@ void printMaze(const int maze[][MAX_COLS], int rows, int cols, int curRow, int c
     }
 }
 
-// returns true if every letter is W, A, S or D
 bool checkMoves(string moves)
 {
     for (size_t i = 0; i < moves.size(); i++) {
@@ -168,7 +162,6 @@ bool checkMoves(string moves)
     return true;
 }
 
-// makes the moves one by one, starting from the current position
 void validatePath(const int maze[][MAX_COLS], int rows, int cols,
                   int& curRow, int& curCol, vector<char>& history)
 {
@@ -200,7 +193,6 @@ void validatePath(const int maze[][MAX_COLS], int rows, int cols,
         else
             newCol++;
 
-        // check the borders first, then the wall
         if (newRow < 0 || newRow >= rows || newCol < 0 || newCol >= cols) {
             cout << "Move " << i + 1 << " (" << m << ") goes outside the maze." << endl;
             break;
