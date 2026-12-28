@@ -213,7 +213,7 @@ void validatePath(const int maze[][MAX_COLS], int rows, int cols,
         }
     }
 
-    cout << "The end is not reached yet. Moves made: " << history.size() << endl;
+    cout << "You haven't reached the end. Moves made: " << history.size() << endl;
 }
 
 void showHistory(const vector<char> history)
