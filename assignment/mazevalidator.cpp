@@ -110,7 +110,7 @@ void validation(const int maze[][maxcols], int rows, int cols,
                   int& currrent_row,  int& current_col, vector<char>& history )
 {
     if (currrent_row == rows - 1 && current_col == cols - 1) {
-        cout << "You already reached the end. Generate a new maze. " << endl;
+        cout << "you've  reached the end! generate a new maze. " << endl;
         return;
     }
 
@@ -119,48 +119,52 @@ void validation(const int maze[][maxcols], int rows, int cols,
     cin >> moves;
 
     if (!checkmoves(moves)) {
-        cout << " invalid input. Use only W, A, S and D. " << endl;
+        cout << " invalid input! use only W, A, S and D. " << endl;
         return;
     }
 
     for (size_t i = 0; i < moves.size(); i++) {
-        char m = toupper(moves[i]);
-        int newRow = currrent_row;
-        int newCol = current_col;
+        char m = moves[i];
+        if (m == 'w') m = 'W';
+        if (m == 'a') m = 'A';
+        if (m == 's') m = 'S';
+        if (m == 'd') m = 'D';
+        int newrow = currrent_row;
+        int newcol = current_col;
 
         if (m == 'W')
-            newRow--;
+            newrow--;
         else if (m == 'S')
-            newRow++;
+            newrow++;
         else if (m == 'A')
-            newCol--;
+            newcol--;
         else
-            newCol++;
+            newcol++;
 
-        if (newRow < 0 || newRow >= rows || newCol < 0 || newCol >= cols) {
+        if (newrow < 0 || newrow >= rows || newcol < 0 || newcol >= cols) {
             cout << "Move " << i + 1 << " (" << m << ") goes outside the maze." << endl;
             break;
         }
-        if (maze[newRow][newCol] == 1) {
+        if (maze[newrow][newcol] == 1) {
             cout << "Move " << i + 1 << " (" << m << ") hits a wall." << endl;
             break;
         }
 
-        currrent_row = newRow;
-        current_col = newCol;
+        currrent_row = newrow;
+        current_col = newcol;
         history.push_back(m);
 
-        cout << "\nMove: " << m << "   Total moves: " << history.size();
+        cout << "\n move: " << m << "   total moves: " << history.size();
         printmaze(maze, rows, cols, currrent_row, current_col);
 
         if (currrent_row == rows - 1 && current_col == cols - 1) {
-            cout << "Valid path! You reached the end in "
+            cout << "valid path! you've reached the end in "
                  << history.size() << " moves." << endl;
             return;
         }
     }
 
-    cout << "You haven't reached the end. Moves made: " << history.size() << endl;
+    cout << "you didnt reached the end. moves made: " << history.size() << endl;
 }
 
 
@@ -220,13 +224,15 @@ void showhistory(const vector<char> history)
         cout << m << ' ';
     cout << "\number of moves: " << history.size() << endl;
 } 
+
+
 bool checkmoves(string  moves)
 {
     for (size_t i = 0; i < moves.size(); i++ ) {
-        char m = toupper(moves[i]);
-        if (m != 'W' && m != 'A' &&  m != 'S' && m != 'D' )
+        char m = moves[i];
+        if (m != 'W' && m != 'A' &&  m != 'S' && m != 'D' &&
+            m != 'w' && m != 'a' &&  m != 's' && m != 'd' )
             return false;
     }
     return true;
 }
-
