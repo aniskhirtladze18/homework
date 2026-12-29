@@ -1,71 +1,71 @@
 #include <iostream>
 #include <string>
-#include <sstream>
 #include <vector>
 #include <cstdlib>
 #include <ctime>
 using namespace std;
 
-const int MAX_ROWS = 20;
-const int MAX_COLS = 20;
+const int maxrows = 20;
+const int maxcols = 20;
 
-int readNumber(string message, int low, int high );
-void generateMaze(int maze[][MAX_COLS] , int rows, int cols);
-void printMaze(const int maze[][MAX_COLS], int rows, int cols, int curRow, int curCol );
-bool checkMoves(string moves );
-void validatePath(const int maze[][MAX_COLS] , int rows, int cols,
-                  int& curRow , int& curCol, vector<char>& history );
-void showHistory(const vector<char> history);
+int readnumber(string message, int low, int high );
+void printmaze(const int maze[][maxcols], int rows, int cols, int currrent_row , int current_col );
+bool checkmoves(string moves );
+void generatemaze(int maze[][maxcols] , int rows, int cols);
+void showhistory(const vector<char> history);
+
+void validation(const int maze[][maxcols] , int rows, int cols,
+                  int& currrent_row , int& current_col, vector<char>& history );
 
 int main()
 {
     srand(time(NULL));
 
-    int maze[MAX_ROWS][MAX_COLS];
+    int maze[maxrows][maxcols];
     int rows, cols;
-    int curRow = 0, curCol = 0;   
+    int currrent_row = 0, current_col = 0;   
     vector<char> history;         
     int choice;
 
     cout << "Maze Path Validator"  << endl;
-    rows = readNumber("enter number of rows (2-20): ", 2, MAX_ROWS);
-    cols = readNumber("enter number of columns (2-20): ", 2 , MAX_COLS);
-    generateMaze(maze, rows, cols);
-    printMaze(maze, rows, cols, curRow, curCol);
+    rows = readnumber("enter number of rows (2-20): ", 2, maxrows);
+    cols = readnumber("enter number of columns (2-20): ", 2 , maxcols);
+    generatemaze(maze, rows, cols);
+    printmaze(maze, rows, cols, currrent_row, current_col);
 
     do {
-        cout << "\n--- MENU ---" << endl;
-        cout << "1. generate new maze " << endl;
-        cout << "2. change maze size" << endl;
-        cout << "3. input and validate path "  << endl;
-        cout << "4. show current position" << endl;
-        cout << "5. show path history " << endl;
-        cout << "6. quit" << endl;
-        choice = readNumber("your choice: ", 1, 6);
+        cout << "\n      MENU      \n";
+        cout << "1. generate new maze; \n";
+        cout << "2. change maze size; \n";
+        cout << "3. input and validate path; \n";
+        cout << "4. show current position; \n";
+        cout << "5. show path history;  \n";
+        cout << "6. quit. \n";
+        choice = readnumber("your choice: ", 1, 6);
 
         switch (choice) {
         case 1:
         case 2:
             if (choice == 2) {
-                rows = readNumber("enter the number of rows (2-20): ", 2, MAX_ROWS);
-                cols = readNumber("enter the number of colums (2-20): ", 2, MAX_COLS);
+                rows = readnumber("enter the number of rows (2-20): ", 2, maxrows);
+                cols = readnumber("enter the number of colums (2-20): ", 2, maxcols);
             }
-            generateMaze(maze , rows, cols);
-            curRow = 0;
-            curCol = 0;
+            generatemaze(maze , rows, cols);
+            currrent_row = 0;
+            current_col = 0;
             history.clear();
-            printMaze(maze , rows , cols , curRow , curCol);
+            printmaze(maze , rows , cols , currrent_row , current_col);
             break;
         case 3:
-            validatePath(maze, rows, cols, curRow, curCol, history);
+            validation(maze, rows, cols, currrent_row, current_col, history);
             break;
         case 4:
-            cout << " current position: row " << curRow + 1
-                 << ", column " << curCol + 1 << endl;
-            printMaze(maze, rows, cols, curRow, curCol);
+            cout << " current position: row " << currrent_row + 1
+                 << ", column " << current_col + 1 << endl;
+            printmaze(maze, rows, cols, currrent_row, current_col);
             break;
         case 5:
-            showHistory(history);
+            showhistory(history);
             break;
         case 6:
             cout << "BYE!" << endl;
@@ -74,7 +74,8 @@ int main()
     } while (choice != 6);
 }
 
-int readNumber(string message, int low, int high)
+
+int readnumber(string message, int low, int high)
 {
     string text;
     int number {0};
@@ -91,8 +92,9 @@ int readNumber(string message, int low, int high)
                 valid = false;
 
         if (valid) {
-            stringstream s(text);
-            s >> number;
+            number = 0;
+            for (size_t i = 0; i < text.size(); i++)
+                number = number * 10 + (text[i] - '0');
             if (number < low || number > high)
                 valid = false;
         }
@@ -104,7 +106,66 @@ int readNumber(string message, int low, int high)
     return number;
 }
 
-void generateMaze(int maze[][MAX_COLS], int rows, int cols)
+void validation(const int maze[][maxcols], int rows, int cols,
+                  int& currrent_row,  int& current_col, vector<char>& history )
+{
+    if (currrent_row == rows - 1 && current_col == cols - 1) {
+        cout << "You already reached the end. Generate a new maze. " << endl;
+        return;
+    }
+
+    string moves;
+    cout << "enter moves (W, A, S, D) without spaces: ";
+    cin >> moves;
+
+    if (!checkmoves(moves)) {
+        cout << " invalid input. Use only W, A, S and D. " << endl;
+        return;
+    }
+
+    for (size_t i = 0; i < moves.size(); i++) {
+        char m = toupper(moves[i]);
+        int newRow = currrent_row;
+        int newCol = current_col;
+
+        if (m == 'W')
+            newRow--;
+        else if (m == 'S')
+            newRow++;
+        else if (m == 'A')
+            newCol--;
+        else
+            newCol++;
+
+        if (newRow < 0 || newRow >= rows || newCol < 0 || newCol >= cols) {
+            cout << "Move " << i + 1 << " (" << m << ") goes outside the maze." << endl;
+            break;
+        }
+        if (maze[newRow][newCol] == 1) {
+            cout << "Move " << i + 1 << " (" << m << ") hits a wall." << endl;
+            break;
+        }
+
+        currrent_row = newRow;
+        current_col = newCol;
+        history.push_back(m);
+
+        cout << "\nMove: " << m << "   Total moves: " << history.size();
+        printmaze(maze, rows, cols, currrent_row, current_col);
+
+        if (currrent_row == rows - 1 && current_col == cols - 1) {
+            cout << "Valid path! You reached the end in "
+                 << history.size() << " moves." << endl;
+            return;
+        }
+    }
+
+    cout << "You haven't reached the end. Moves made: " << history.size() << endl;
+}
+
+
+
+void generatemaze(int maze[][maxcols], int rows, int cols)
 {
     for (int i = 0; i < rows; i++)
         for (int j = 0; j < cols; j++ ) {
@@ -129,14 +190,14 @@ void generateMaze(int maze[][MAX_COLS], int rows, int cols)
     }
 }
 
-void printMaze(const int maze[][MAX_COLS], int rows , int cols, int curRow, int curCol)
+void printmaze(const int maze[][maxcols], int rows , int cols, int currrent_row, int current_col)
 {
     cout << endl;
     for (int i = 0; i < rows; i++) {
         for (int j = 0; j < cols; j++ ) {
             if (i == rows - 1 && j == cols - 1)
                 cout << "E ";
-            else if (i == curRow && j == curCol && (i != 0  || j != 0))
+            else if (i == currrent_row && j == current_col && (i != 0  || j != 0))
                 cout << "P ";
             else if (i == 0 && j == 0)
                 cout << "S ";
@@ -148,75 +209,7 @@ void printMaze(const int maze[][MAX_COLS], int rows , int cols, int curRow, int 
         cout << endl;
     }
 }
-
-bool checkMoves(string  moves)
-{
-    for (size_t i = 0; i < moves.size(); i++ ) {
-        char m = toupper(moves[i]);
-        if (m != 'W' && m != 'A' &&  m != 'S' && m != 'D' )
-            return false;
-    }
-    return true;
-}
-
-void validatePath(const int maze[][MAX_COLS], int rows, int cols,
-                  int& curRow,  int& curCol, vector<char>& history )
-{
-    if (curRow == rows - 1 && curCol == cols - 1) {
-        cout << "You already reached the end. Generate a new maze. " << endl;
-        return;
-    }
-
-    string moves;
-    cout << "enter moves (W, A, S, D) without spaces: ";
-    cin >> moves;
-
-    if (!checkMoves(moves)) {
-        cout << " invalid input. Use only W, A, S and D. " << endl;
-        return;
-    }
-
-    for (size_t i = 0; i < moves.size(); i++) {
-        char m = toupper(moves[i]);
-        int newRow = curRow;
-        int newCol = curCol;
-
-        if (m == 'W')
-            newRow--;
-        else if (m == 'S')
-            newRow++;
-        else if (m == 'A')
-            newCol--;
-        else
-            newCol++;
-
-        if (newRow < 0 || newRow >= rows || newCol < 0 || newCol >= cols) {
-            cout << "Move " << i + 1 << " (" << m << ") goes outside the maze." << endl;
-            break;
-        }
-        if (maze[newRow][newCol] == 1) {
-            cout << "Move " << i + 1 << " (" << m << ") hits a wall." << endl;
-            break;
-        }
-
-        curRow = newRow;
-        curCol = newCol;
-        history.push_back(m);
-
-        cout << "\nMove: " << m << "   Total moves: " << history.size();
-        printMaze(maze, rows, cols, curRow, curCol);
-
-        if (curRow == rows - 1 && curCol == cols - 1) {
-            cout << "Valid path! You reached the end in "
-                 << history.size() << " moves." << endl;
-            return;
-        }
-    }
-
-    cout << "You haven't reached the end. Moves made: " << history.size() << endl;
-}
-
-void showHistory(const vector<char> history)
+void showhistory(const vector<char> history)
 {
     if (history.empty()) {
         cout << "no moves yet." << endl;
@@ -227,3 +220,13 @@ void showHistory(const vector<char> history)
         cout << m << ' ';
     cout << "\number of moves: " << history.size() << endl;
 } 
+bool checkmoves(string  moves)
+{
+    for (size_t i = 0; i < moves.size(); i++ ) {
+        char m = toupper(moves[i]);
+        if (m != 'W' && m != 'A' &&  m != 'S' && m != 'D' )
+            return false;
+    }
+    return true;
+}
+
