@@ -27,7 +27,7 @@ int main()
     vector<char> history;         
     int choice;
 
-    cout << "Maze Path Validator"  << endl;
+    cout << "maze path validator: "  << endl;
     rows = readnumber("enter number of rows (2-20): ", 2, maxrows);
     cols = readnumber("enter number of columns (2-20): ", 2 , maxcols);
     generatemaze(maze, rows, cols);
